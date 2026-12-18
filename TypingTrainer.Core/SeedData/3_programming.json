@@ -1,0 +1,24 @@
+{
+  "name": "Программирование (C#)",
+  "description": "Ключевые слова, термины и строки кода для разработчиков",
+  "language": "en",
+  "words": [
+    "class", "public", "private", "protected", "static", "void", "return", "string", "int", "bool",
+    "var", "new", "null", "true", "false", "if", "else", "for", "foreach", "while", "switch", "case",
+    "break", "continue", "try", "catch", "finally", "throw", "using", "namespace", "interface", "async",
+    "await", "list", "dictionary", "array", "object", "method", "property", "field", "const", "readonly",
+    "override", "virtual", "abstract", "sealed", "event", "delegate", "lambda", "query", "select",
+    "where", "order", "group", "join", "console", "write", "read", "line", "file", "stream", "json",
+    "parse", "value", "index", "count", "length", "add", "remove", "insert", "clear", "contains",
+    "exception", "debug", "release", "build", "compile", "deploy", "commit", "branch", "merge", "push",
+    "pull", "test", "refactor"
+  ],
+  "texts": [
+    "public int Sum(int a, int b) { return a + b; }",
+    "for (int i = 0; i < items.Count; i++) { Console.WriteLine(items[i]); }",
+    "var words = text.Split(' ').Where(w => w.Length > 3).ToList();",
+    "if (result == null) throw new ArgumentNullException(nameof(result));",
+    "git commit -m \"Fix typo in README\" && git push origin main",
+    "private readonly Dictionary<string, int> _cache = new();"
+  ]
+}

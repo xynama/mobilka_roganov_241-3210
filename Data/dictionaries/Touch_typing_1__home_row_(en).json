@@ -1,0 +1,13 @@
+{
+  "name": "Touch typing 1: home row (en)",
+  "description": "Only home row letters ASDF GHJKL — fingers never leave the home position",
+  "language": "en",
+  "words": [
+    "a", "as", "ad", "add", "all", "ask", "dad", "sad", "lad", "gal", "gas", "has", "had", "hall", "half", "flag",
+    "flask", "glass", "flash", "salad", "shall", "lash", "dash", "fall", "lass", "jag", "falls", "halls", "glad",
+    "slag", "slash", "hash", "flags", "fads", "dads", "lads", "gals", "ash", "sag", "lag", "gaff", "gall", "gala",
+    "salsa", "alfalfa", "lags",
+    "asdf", "jkl", "fjfj", "dkdk", "slsl", "ghgh", "fdsa", "lkj", "asdfg", "hjkl"
+  ],
+  "texts": []
+}

@@ -1,0 +1,10 @@
+{
+  "mode": "Words",
+  "wordCount": 10,
+  "timeSeconds": 30,
+  "difficulty": "Easy",
+  "fontSize": 30,
+  "showLiveStats": true,
+  "lastDictionary": "Русский: частые слова",
+  "taskSize": 10
+}

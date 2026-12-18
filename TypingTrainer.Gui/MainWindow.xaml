@@ -1,0 +1,14 @@
+﻿<Window x:Class="TypingTrainer.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Тренажёр набора текста"
+        Width="1000" Height="700" MinWidth="820" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="13">
+    <TabControl x:Name="Tabs" Margin="6" SelectionChanged="Tabs_SelectionChanged">
+        <TabItem x:Name="TabTraining" Header="Тренировка"/>
+        <TabItem x:Name="TabDictionaries" Header="Словари"/>
+        <TabItem x:Name="TabStats" Header="Статистика"/>
+        <TabItem x:Name="TabSettings" Header="Настройки"/>
+    </TabControl>
+</Window>

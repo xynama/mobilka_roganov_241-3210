@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TypingTrainer.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Стандартные словари, которые создаются при первом запуске -->
+    <EmbeddedResource Include="SeedData\*.json" LogicalName="Seed.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,75 @@
+<UserControl x:Class="TypingTrainer.Gui.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Width="600" HorizontalAlignment="Left">
+
+            <GroupBox Header="Тренировка по умолчанию" Padding="8" Margin="0,0,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="190"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Режим:" VerticalAlignment="Center" Margin="0,0,0,8"/>
+                    <ComboBox x:Name="ModeBox" Grid.Column="1" Width="200" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+
+                    <TextBlock Grid.Row="1" VerticalAlignment="Center" Margin="0,0,0,8">
+                        <Run Text="Количество слов"/> <Run x:Name="WordsHint" Foreground="{StaticResource SubBrush}"/>
+                    </TextBlock>
+                    <TextBox x:Name="WordCountBox" Grid.Row="1" Grid.Column="1" Width="80" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+
+                    <TextBlock Grid.Row="2" VerticalAlignment="Center" Margin="0,0,0,8">
+                        <Run Text="Длительность, сек"/> <Run x:Name="TimeHint" Foreground="{StaticResource SubBrush}"/>
+                    </TextBlock>
+                    <TextBox x:Name="TimeBox" Grid.Row="2" Grid.Column="1" Width="80" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+
+                    <TextBlock Grid.Row="3" Text="Сложность:" VerticalAlignment="Top" Margin="0,3,0,0"/>
+                    <StackPanel Grid.Row="3" Grid.Column="1">
+                        <ComboBox x:Name="DifficultyBox" Width="200" HorizontalAlignment="Left" SelectionChanged="DifficultyBox_SelectionChanged"/>
+                        <TextBlock x:Name="DifficultyHint" Foreground="{StaticResource SubBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Header="Внешний вид" Padding="8" Margin="0,0,0,8">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,6">
+                        <TextBlock Text="Размер текста:" Width="190" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="FontValue" DockPanel.Dock="Right" Width="30" VerticalAlignment="Center"/>
+                        <Slider x:Name="FontSlider" Minimum="14" Maximum="48" TickFrequency="2" IsSnapToTickEnabled="True"
+                                VerticalAlignment="Center" ValueChanged="FontSlider_ValueChanged" Margin="0,0,8,0"/>
+                    </DockPanel>
+                    <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Background="White"
+                            Padding="8,4" Margin="0,0,0,8">
+                        <TextBlock x:Name="FontPreview" FontFamily="{StaticResource MonoFont}">
+                            <Run Text="пример "/><Run Text="т" Foreground="{StaticResource ErrorBrush}"/><Run Text="екста"/><Run Text=" для набора" Foreground="{StaticResource SubBrush}"/>
+                        </TextBlock>
+                    </Border>
+                    <CheckBox x:Name="LiveStatsBox" Content="Показывать скорость и точность во время набора"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Данные" Padding="8" Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="Словари, статистика и настройки хранятся в JSON и общие для консольной и GUI-версии:"
+                               TextWrapping="Wrap" Margin="0,0,0,4"/>
+                    <TextBox x:Name="DataPath" IsReadOnly="True" Margin="0,0,0,6"/>
+                    <Button Content="Открыть папку данных" Click="OpenFolder_Click" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </GroupBox>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Сохранить" Click="Save_Click"/>
+                <Button Content="Сбросить по умолчанию" Click="Reset_Click"/>
+            </StackPanel>
+            <TextBlock x:Name="StatusText" Margin="0,6,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

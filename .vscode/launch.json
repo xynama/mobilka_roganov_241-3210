@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Консольная версия",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/TypingTrainer.ConsoleApp/bin/Debug/net8.0/TypingTrainer.Console.dll",
+      "cwd": "${workspaceFolder}",
+      "console": "externalTerminal"
+    },
+    {
+      "name": "GUI-версия",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/TypingTrainer.Gui/bin/Debug/net8.0-windows/TypingTrainer.Gui.dll",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

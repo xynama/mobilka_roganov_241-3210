@@ -1,0 +1,18 @@
+{
+  "name": "Touch typing 2: top and home rows (en)",
+  "description": "Words from the top (QWERTY) and home (ASDF) rows only — no bottom row",
+  "language": "en",
+  "words": [
+    "the", "that", "with", "what", "your", "they", "were", "there", "would", "people", "quiet", "write", "light",
+    "great", "power", "story", "house", "together", "other", "out", "our", "we", "you", "are", "to", "it", "is",
+    "of", "for", "her", "his", "this", "their", "year", "use", "way", "day", "get", "go", "good", "old", "see",
+    "look", "like", "help", "work", "word", "right", "left", "top", "store", "water", "paper", "after", "hour",
+    "ask", "sure", "tree", "street", "quite", "equal", "require", "report", "support", "property", "operator",
+    "profile", "priority", "quote", "route", "router", "type", "typewriter", "keys", "typist", "hope", "life",
+    "free", "play", "pray", "ready", "pretty", "three", "four", "poet", "portrait", "yellow", "purple", "red",
+    "tiger", "kitty", "puppy", "horse", "goat", "sheep", "frog", "eagle", "owl", "apple", "grape", "tea", "lake",
+    "sea", "forest", "desert", "sky", "rose", "daisy", "lily", "party", "floor", "door", "wall", "roof", "garage",
+    "gate", "road", "trip", "trade", "judge", "jury", "law", "player", "golf", "keeper", "strike", "repeat", "quarter"
+  ],
+  "texts": []
+}

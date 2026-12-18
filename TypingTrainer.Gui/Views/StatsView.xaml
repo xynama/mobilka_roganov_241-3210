@@ -1,0 +1,74 @@
+<UserControl x:Class="TypingTrainer.Gui.Views.StatsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:TypingTrainer.Gui.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="0,0,6,0">
+            <TextBlock x:Name="Warning" Foreground="{StaticResource ErrorBrush}" Visibility="Collapsed" Margin="0,0,0,8"
+                       TextWrapping="Wrap"/>
+
+            <GroupBox Header="Сводка" Padding="6" Margin="0,0,0,8">
+                <WrapPanel x:Name="Cards"/>
+            </GroupBox>
+
+            <GroupBox Padding="6" Margin="0,0,0,8">
+                <GroupBox.Header>
+                    <TextBlock x:Name="ChartTitle" Text="Прогресс"/>
+                </GroupBox.Header>
+                <c:LineChart x:Name="ProgressChart" Height="220"/>
+            </GroupBox>
+
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+                <GroupBox Header="Таблица рекордов" Padding="6">
+                    <StackPanel>
+                        <StackPanel x:Name="RecordFilter" Orientation="Horizontal" Margin="0,0,0,6"/>
+                        <DataGrid x:Name="RecordsGrid" MaxHeight="300">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="№" Binding="{Binding Rank}" Width="32"/>
+                                <DataGridTextColumn Header="WPM" Binding="{Binding Wpm, StringFormat=0.0}" Width="56"/>
+                                <DataGridTextColumn Header="Точность" Binding="{Binding Accuracy, StringFormat={}{0:0.0}%}" Width="70"/>
+                                <DataGridTextColumn Header="Режим" Binding="{Binding Mode}" Width="*"/>
+                                <DataGridTextColumn Header="Словарь" Binding="{Binding Dictionary}" Width="*"/>
+                                <DataGridTextColumn Header="Дата" Binding="{Binding Date}" Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock x:Name="RecordsEmpty" Text="Рекордов пока нет." Foreground="{StaticResource SubBrush}"/>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Grid.Column="2" Header="Частые ошибки (символ — количество)" Padding="6">
+                    <WrapPanel x:Name="ProblemPanel"/>
+                </GroupBox>
+            </Grid>
+
+            <GroupBox Header="История тренировок" Padding="6">
+                <StackPanel>
+                    <DataGrid x:Name="HistoryGrid" MaxHeight="380">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding DateText}" Width="115"/>
+                            <DataGridTextColumn Header="Где" Binding="{Binding App}" Width="65"/>
+                            <DataGridTextColumn Header="Словарь" Binding="{Binding DictionaryName}" Width="*"/>
+                            <DataGridTextColumn Header="Режим" Binding="{Binding ModeAndTask}" Width="*"/>
+                            <DataGridTextColumn Header="Сложность" Binding="{Binding DifficultyName}" Width="80"/>
+                            <DataGridTextColumn Header="WPM" Binding="{Binding Wpm, StringFormat=0.0}" Width="55"/>
+                            <DataGridTextColumn Header="Raw" Binding="{Binding RawWpm, StringFormat=0.0}" Width="55"/>
+                            <DataGridTextColumn Header="Точность" Binding="{Binding Accuracy, StringFormat={}{0:0.0}%}" Width="70"/>
+                            <DataGridTextColumn Header="Время" Binding="{Binding DurationSeconds, StringFormat={}{0:0} с}" Width="55"/>
+                            <DataGridTextColumn Header="Ошибки" Binding="{Binding ErrorKeystrokes}" Width="60"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock x:Name="HistoryEmpty" Text="Тренировок пока не было. Пройдите первую на вкладке «Тренировка»."
+                               Foreground="{StaticResource SubBrush}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Content="Удалить выбранную запись" Click="DeleteRecord_Click"/>
+                        <Button Content="Очистить всё" Click="Clear_Click" Margin="0"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

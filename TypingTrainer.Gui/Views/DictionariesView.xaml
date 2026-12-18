@@ -1,0 +1,97 @@
+<UserControl x:Class="TypingTrainer.Gui.Views.DictionariesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="290"/>
+            <ColumnDefinition Width="12"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Список словарей -->
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Словари:" Margin="0,0,0,4"/>
+            <TextBlock x:Name="LoadErrors" DockPanel.Dock="Top" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap"
+                       Margin="0,0,0,6" Visibility="Collapsed"/>
+            <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                <Button Content="Создать" Click="New_Click"/>
+                <Button Content="Импорт..." Click="Import_Click"
+                        ToolTip="Импорт из .json (формат программы или массив слов) или .txt"/>
+                <Button Content="Стандартные" Click="Restore_Click" Margin="0"
+                        ToolTip="Восстановить удалённые стандартные словари"/>
+            </WrapPanel>
+            <ListBox x:Name="DictList" SelectionChanged="DictList_SelectionChanged"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="0,2">
+                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding Summary}" FontSize="11" Foreground="{StaticResource SubBrush}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <!-- Редактор -->
+        <Grid x:Name="Editor" Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Название:" Style="{StaticResource Label}"/>
+                    <TextBox x:Name="NameBox" TextChanged="Field_Changed" MaxLength="60"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Язык:" Style="{StaticResource Label}"/>
+                    <TextBox x:Name="LangBox" TextChanged="Field_Changed" MaxLength="10"/>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                <TextBlock Text="Описание:" Style="{StaticResource Label}"/>
+                <TextBox x:Name="DescBox" TextChanged="Field_Changed"/>
+            </StackPanel>
+
+            <DockPanel Grid.Row="2">
+                <TextBlock x:Name="WordsCount" DockPanel.Dock="Right" Style="{StaticResource Label}" Foreground="{StaticResource SubBrush}"/>
+                <TextBlock Text="Слова (через пробел или с новой строки):" Style="{StaticResource Label}"/>
+            </DockPanel>
+            <TextBox x:Name="WordsBox" Grid.Row="3" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70"
+                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" TextChanged="Field_Changed"
+                     Margin="0,0,0,8"/>
+
+            <DockPanel Grid.Row="4">
+                <TextBlock x:Name="TextsCount" DockPanel.Dock="Right" Style="{StaticResource Label}" Foreground="{StaticResource SubBrush}"/>
+                <TextBlock Text="Тексты (разделяйте пустой строкой):" Style="{StaticResource Label}"/>
+            </DockPanel>
+            <TextBox x:Name="TextsBox" Grid.Row="5" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70"
+                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" TextChanged="Field_Changed"
+                     Margin="0,0,0,8"/>
+
+            <StackPanel Grid.Row="6">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="SaveButton" Content="Сохранить" Click="Save_Click"/>
+                    <Button x:Name="RevertButton" Content="Отменить" Click="Revert_Click"/>
+                    <Button x:Name="TrainButton" Content="Тренироваться" Click="Train_Click"/>
+                    <Button x:Name="ExportButton" Content="Экспорт..." Click="Export_Click"/>
+                    <Button x:Name="DeleteButton" Content="Удалить" Click="Delete_Click" Margin="0"/>
+                </StackPanel>
+                <TextBlock x:Name="StatusText" TextWrapping="Wrap" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>
